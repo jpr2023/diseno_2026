@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Uso de GitHub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Light GitHub Theme (White, Slate-50 to Slate-900, subtle Blue-600 for accents) -->
+    <!-- Application Structure Plan: A single-page vertical scroll application divided into 3 distinct functional sections matching the user request. A sticky navigation bar ensures easy movement. The structure prioritizes a clean, reading-friendly layout (like documentation) but enhances it with interactive tabs for step-by-step processes and a simulated UI element for the deployment process, making the abstract concepts tangible. -->
+    <!-- Visualization & Content Choices: 
+         1. Features -> Goal: Inform -> Doughnut Chart (Chart.js) -> Hover reveals details -> Justification: Breaks down the core concepts of GitHub visually. NO SVG/Mermaid.
+         2. Creation Steps -> Goal: Organize -> Interactive Tabs (HTML/JS) -> Click to switch content -> Justification: Prevents overwhelming the user with a wall of text for instructions.
+         3. Publishing -> Goal: Change/Process -> Interactive UI Simulator (HTML/JS) -> Click sequential buttons to "deploy" -> Justification: Simulates the real GitHub Pages interface mentioned in the report, making learning active. NO SVG. 
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        /* Custom Chart Container Styling for absolute control */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-blue-200">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md border-b border-slate-200 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 font-bold text-xl tracking-tight text-slate-900 flex items-center gap-2">
+                    <span class="text-2xl">🐱</span> Guía GitHub
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#intro" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">1. Introducción</a>
+                    <a href="#creacion" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">2. Usuario y Repositorio</a>
+                    <a href="#paginas" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">3. GitHub Pages</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                        ☰
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#intro" class="block px-3 py-2 text-slate-600 font-medium">1. Introducción</a>
+                <a href="#creacion" class="block px-3 py-2 text-slate-600 font-medium">2. Usuario y Repo</a>
+                <a href="#paginas" class="block px-3 py-2 text-slate-600 font-medium">3. GitHub Pages</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-16 bg-slate-50 border-b border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Manual de Uso de GitHub</h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 leading-relaxed">
+                Aprende los conceptos básicos, cómo gestionar tus proyectos y cómo publicar sitios web de forma gratuita utilizando la plataforma líder en desarrollo colaborativo.
+            </p>
+            <span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full font-semibold shadow-sm">
+                Basado en el documento de Juan Pablo Rodriguez
+            </span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Intro -->
+        <section id="intro" class="py-20 px-4 md:px-8 max-w-6xl mx-auto">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-blue-500 pb-2 inline-block">1. ¿Qué son Git y GitHub?</h2>
+                <p class="text-lg text-slate-700 leading-relaxed mt-4">
+                    Esta sección introduce los conceptos fundamentales de la plataforma. Exploraremos qué es GitHub, su relación con el sistema de control de versiones Git, y desglosaremos sus funciones principales para entender por qué es el centro de colaboración preferido por los desarrolladores.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2"><span>🖥️</span> El Sistema Base</h3>
+                        <p class="text-slate-600">GitHub es una plataforma en la nube que utiliza el sistema de control de versiones <strong>Git</strong> para almacenar, compartir y gestionar proyectos de código.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2"><span>🤝</span> Colaboración</h3>
+                        <p class="text-slate-600">Sirve como un centro de colaboración, permitiendo a los desarrolladores llevar un registro de cambios, crear versiones y fusionarlas fácilmente desde cualquier lugar.</p>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                        <p class="text-sm text-blue-800 font-medium"><strong>Nota clave:</strong> Permite trabajar en equipo, proponer cambios (Pull Requests) y experimentar de forma segura (Forking).</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <h3 class="text-lg font-semibold text-slate-700 mb-4">Ecosistema de Funcionalidades</h3>
+                    <!-- Chart Container -->
+                    <div class="chart-container w-full">
+                        <canvas id="featuresChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 text-center">Interactivo: Haz clic o pasa el cursor sobre las secciones para ver detalles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Creation -->
+        <section id="creacion" class="py-20 px-4 md:px-8 bg-slate-50 border-y border-slate-200">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-emerald-500 pb-2 inline-block">2. Creación de Usuario y Repositorio</h2>
+                    <p class="text-lg text-slate-700 leading-relaxed mt-4">
+                        Aquí te guiaremos paso a paso en tus primeros pasos prácticos. Encontrarás instrucciones claras sobre cómo registrarte en la plataforma y cómo crear tu primer repositorio, que será el contenedor de tu proyecto de código. Navega por las pestañas para ver cada etapa.
+                    </p>
+                </div>
+
+                <!-- Interactive Tabs -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="flex flex-col sm:flex-row border-b border-slate-200 bg-slate-100">
+                        <button class="tab-btn flex-1 py-4 px-6 text-center font-semibold text-slate-600 hover:text-emerald-600 hover:bg-slate-50 transition-colors focus:outline-none" data-target="tab-user">
+                            👤 1. Crear Usuario
+                        </button>
+                        <button class="tab-btn flex-1 py-4 px-6 text-center font-semibold text-slate-600 hover:text-emerald-600 hover:bg-slate-50 transition-colors focus:outline-none border-t sm:border-t-0 sm:border-l border-slate-200" data-target="tab-repo">
+                            📁 2. Crear Repositorio
+                        </button>
+                    </div>
+
+                    <div class="p-8">
+                        <!-- Tab 1 -->
+                        <div id="tab-user" class="tab-content active">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Registro en la plataforma</h3>
+                            <div class="space-y-4 text-slate-600">
+                                <p>Para comenzar a utilizar GitHub, el primer paso es crear una cuenta personal.</p>
+                                <ol class="list-decimal pl-5 space-y-3">
+                                    <li>Dirígete al sitio web oficial de GitHub.</li>
+                                    <li>Haz clic en el botón de <strong class="text-slate-800">Sign up</strong> (Registrarse).</li>
+                                    <li>Proporciona una dirección de correo electrónico válida.</li>
+                                    <li>Crea una contraseña segura y elige un nombre de usuario único.</li>
+                                    <li>Completa la verificación por correo electrónico para activar tu cuenta.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2 -->
+                        <div id="tab-repo" class="tab-content">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Inicializando un Proyecto</h3>
+                            <div class="space-y-4 text-slate-600">
+                                <p>Un repositorio es como una carpeta de proyecto que contiene todos los archivos y el historial de revisiones.</p>
+                                <div class="bg-slate-50 p-5 rounded-lg border border-slate-200 mt-4">
+                                    <h4 class="font-bold text-slate-800 mb-2">Pasos para crear:</h4>
+                                    <ul class="space-y-2">
+                                        <li class="flex gap-2"><span>➕</span> Ve a la esquina superior derecha y haz clic en el icono "+" y selecciona "New repository".</li>
+                                        <li class="flex gap-2"><span>🏷️</span> Asigna un nombre claro y descriptivo al repositorio.</li>
+                                        <li class="flex gap-2"><span>👁️</span> Elige la visibilidad: <strong>Public</strong> (cualquiera puede verlo) o <strong>Private</strong> (solo tú y tus colaboradores).</li>
+                                        <li class="flex gap-2"><span>📄</span> (Opcional) Agrega un archivo README para describir tu proyecto.</li>
+                                        <li class="flex gap-2"><span>🚀</span> Haz clic en <strong>Create repository</strong>.</li>
+                                    </ul>
+                                    <ul>
+                                        <iframe width="560" height="315" src="https://www.youtube.com/watch?v=sLTNgxxSBR4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Publishing -->
+        <section id="paginas" class="py-20 px-4 md:px-8 max-w-6xl mx-auto">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-purple-500 pb-2 inline-block">3. Publicar con GitHub Pages</h2>
+                <p class="text-lg text-slate-700 leading-relaxed mt-4">
+                    Esta sección final demuestra cómo convertir tu repositorio en un sitio web en vivo. GitHub Pages está diseñado para alojar páginas personales o de proyectos directamente desde tu código fuente. Interactúa con el simulador de configuración a continuación para entender el proceso de publicación.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl shadow-xl overflow-hidden p-1">
+                <div class="bg-slate-800 rounded-xl p-2 md:p-6 text-slate-300 font-mono text-sm">
+                    <div class="flex items-center gap-2 mb-6 pb-4 border-b border-slate-700">
+                        <span class="text-xl">⚙️</span>
+                        <h3 class="text-lg font-bold text-white">Simulador de Configuración: GitHub Pages</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Controls -->
+                        <div class="lg:col-span-1 space-y-4">
+                            <p class="text-slate-400 mb-4 text-xs uppercase tracking-wider font-sans">Sigue la secuencia:</p>
+                            
+                            <button id="step1-btn" class="w-full text-left bg-slate-700 hover:bg-slate-600 text-white p-3 rounded-lg transition-colors border border-slate-600 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                1. Ir a Settings (Configuración)
+                            </button>
+                            
+                            <button id="step2-btn" class="w-full text-left bg-slate-800 text-slate-500 p-3 rounded-lg border border-slate-700 cursor-not-allowed transition-colors" disabled>
+                                2. Seleccionar "Pages"
+                            </button>
+                            
+                            <button id="step3-btn" class="w-full text-left bg-slate-800 text-slate-500 p-3 rounded-lg border border-slate-700 cursor-not-allowed transition-colors" disabled>
+                                3. Elegir Branch: "main" y Guardar
+                            </button>
+                        </div>
+
+                        <!-- Interface Display -->
+                        <div class="lg:col-span-2 bg-white text-slate-800 rounded-lg p-6 min-h-[300px] relative shadow-inner">
+                            <!-- State 0: Empty -->
+                            <div id="sim-state-0" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 text-center p-6">
+                                <span class="text-4xl mb-2">📁</span>
+                                <p>Vista de Repositorio<br>Haz clic en el Paso 1 para comenzar la configuración.</p>
+                            </div>
+
+                            <!-- State 1: Settings -->
+                            <div id="sim-state-1" class="hidden h-full flex flex-col">
+                                <h4 class="font-bold border-b pb-2 mb-4">Settings</h4>
+                                <ul class="space-y-2 text-slate-600">
+                                    <li>General</li>
+                                    <li>Access</li>
+                                    <li>Code and automation</li>
+                                    <li class="bg-purple-100 text-purple-800 p-1 rounded font-semibold animate-pulse">Pages</li>
+                                </ul>
+                            </div>
+
+                            <!-- State 2: Pages Config -->
+                            <div id="sim-state-2" class="hidden h-full flex flex-col">
+                                <h4 class="font-bold border-b pb-2 mb-4">GitHub Pages</h4>
+                                <p class="text-sm mb-4 text-slate-600">GitHub Pages is designed to host your personal, organization, or project pages from a GitHub repository.</p>
+                                <div class="bg-slate-50 p-4 rounded border">
+                                    <p class="font-semibold mb-2 text-sm">Build and deployment</p>
+                                    <div class="flex items-center gap-4 text-sm">
+                                        <span>Source: Deploy from a branch</span>
+                                    </div>
+                                    <div class="mt-4 flex gap-2 items-center">
+                                        <span class="text-sm text-slate-600">Branch:</span>
+                                        <div class="bg-white border border-slate-300 px-3 py-1 rounded flex items-center justify-between w-32 cursor-pointer shadow-sm text-sm">
+                                            <span>None</span>
+                                            <span>▼</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- State 3: Success -->
+                            <div id="sim-state-3" class="hidden h-full flex flex-col justify-center">
+                                <h4 class="font-bold border-b pb-2 mb-4">GitHub Pages</h4>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4 flex items-start gap-3">
+                                    <span class="text-green-600 text-xl">✅</span>
+                                    <div>
+                                        <p class="font-semibold text-green-800">Your site is live at</p>
+                                        <a href="#" class="text-blue-600 hover:underline text-sm break-all font-mono mt-1 block">https://juanpablocursos2025-ship-it.github.io/inst_sanjose_2025/</a>
+                                        <p class="text-xs text-slate-500 mt-2">Last deployed by you 2 minutes ago</p>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex gap-3 text-sm">
+                                    <button class="bg-slate-100 hover:bg-slate-200 border border-slate-300 px-4 py-2 rounded font-medium transition-colors">Visit site</button>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-6 text-center italic">Nota: Al seleccionar el 'main' del proyecto, luego de unos minutos la página quedará publicada.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 py-8 border-t border-slate-200 text-center">
+        <p class="text-slate-500 text-sm">Generado como aplicación interactiva de página única.</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Navigation & Mobile Menu Logic ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // --- Section 1: Chart.js Initialization ---
+            const ctx = document.getElementById('featuresChart').getContext('2d');
+            
+            // Data extracted from the report
+            const chartData = {
+                labels: [
+                    'Control de versiones', 
+                    'Colaboración', 
+                    'Almacenamiento (Nube)', 
+                    'Forking', 
+                    'Pull Requests'
+                ],
+                datasets: [{
+                    label: 'Funcionalidades',
+                    data: [20, 20, 20, 20, 20], // Equal representation to show the ecosystem
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)', // Blue
+                        'rgba(16, 185, 129, 0.8)', // Emerald
+                        'rgba(139, 92, 246, 0.8)', // Violet
+                        'rgba(245, 158, 11, 0.8)', // Amber
+                        'rgba(239, 68, 68, 0.8)'   // Red
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 10
+                }]
+            };
+
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: { family: 'sans-serif', size: 12 },
+                            color: '#334155' // slate-700
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const descriptions = [
+                                    "Rastrear y administrar cambios en el tiempo.",
+                                    "Trabajo en equipo, compartir y revisar.",
+                                    "Acceso remoto y seguro desde cualquier lugar.",
+                                    "Crear copias para experimentar sin afectar el original.",
+                                    "Mecanismo para proponer y revisar cambios."
+                                ];
+                                return ' ' + descriptions[context.dataIndex];
+                            }
+                        },
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)', // slate-900
+                        titleFont: { size: 14 },
+                        bodyFont: { size: 12 },
+                        padding: 12,
+                        cornerRadius: 8
+                    }
+                },
+                cutout: '60%' // Makes it a doughnut chart
+            };
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: chartData,
+                options: chartOptions
+            });
+
+            // --- Section 2: Interactive Tabs Logic ---
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active state from all
+                    tabBtns.forEach(b => {
+                        b.classList.remove('text-emerald-600', 'bg-slate-50', 'border-b-2', 'border-emerald-500');
+                        b.classList.add('text-slate-600');
+                    });
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    // Add active state to clicked
+                    btn.classList.add('text-emerald-600', 'bg-slate-50', 'border-b-2', 'border-emerald-500');
+                    btn.classList.remove('text-slate-600');
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // Initialize first tab styles
+            tabBtns[0].classList.add('text-emerald-600', 'bg-slate-50', 'border-b-2', 'border-emerald-500');
+            tabBtns[0].classList.remove('text-slate-600');
+
+            // --- Section 3: Publishing Simulator Logic ---
+            const step1Btn = document.getElementById('step1-btn');
+            const step2Btn = document.getElementById('step2-btn');
+            const step3Btn = document.getElementById('step3-btn');
+            
+            const state0 = document.getElementById('sim-state-0');
+            const state1 = document.getElementById('sim-state-1');
+            const state2 = document.getElementById('sim-state-2');
+            const state3 = document.getElementById('sim-state-3');
+
+            function hideAllStates() {
+                [state0, state1, state2, state3].forEach(el => {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                });
+            }
+
+            function enableBtn(btn) {
+                btn.disabled = false;
+                btn.classList.remove('bg-slate-800', 'text-slate-500', 'cursor-not-allowed');
+                btn.classList.add('bg-slate-700', 'text-white', 'hover:bg-slate-600');
+            }
+
+            function markCompleted(btn) {
+                btn.classList.remove('bg-slate-700', 'hover:bg-slate-600', 'text-white');
+                btn.classList.add('bg-purple-900', 'text-purple-200', 'border-purple-700');
+                btn.innerHTML = '✓ ' + btn.innerHTML;
+            }
+
+            step1Btn.addEventListener('click', () => {
+                hideAllStates();
+                state1.classList.remove('hidden');
+                state1.classList.add('flex');
+                
+                markCompleted(step1Btn);
+                step1Btn.disabled = true; // prevent re-click
+                enableBtn(step2Btn);
+            });
+
+            step2Btn.addEventListener('click', () => {
+                hideAllStates();
+                state2.classList.remove('hidden');
+                state2.classList.add('flex');
+                
+                markCompleted(step2Btn);
+                step2Btn.disabled = true;
+                enableBtn(step3Btn);
+            });
+
+            step3Btn.addEventListener('click', () => {
+                hideAllStates();
+                state3.classList.remove('hidden');
+                state3.classList.add('flex');
+                
+                markCompleted(step3Btn);
+                step3Btn.disabled = true;
+                
+                // Add a small delay to simulate processing as mentioned in the text "luego de unos minutos"
+                state3.style.opacity = '0.5';
+                setTimeout(() => {
+                    state3.style.opacity = '1';
+                    state3.style.transition = 'opacity 0.5s';
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>
